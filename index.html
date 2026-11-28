@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Abasto Seguro Acapulco</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: 'Segoe UI', sans-serif;
+
+    background: #f7f8f4;
+
+    color: #26372f;
+
+}
+
+header {
+
+    background: #123d30;
+
+    color: white;
+
+    padding: 18px 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.logo {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+}
+
+.logo span {
+
+    color: #b8d7a7;
+
+}
+
+nav a {
+
+    color: white;
+
+    text-decoration: none;
+
+    margin: 8px;
+
+    font-size: 14px;
+
+}
+
+nav a:hover {
+
+    color: #b8d7a7;
+
+}
+
+.hero {
+
+    min-height: 85vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 70px 8%;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+
+    background: linear-gradient(135deg, #e5eee4, #f7f8f4);
+
+}
+
+.hero-text {
+
+    flex: 1;
+
+    min-width: 280px;
+
+}
+
+.hero-text h1 {
+
+    font-size: clamp(38px, 6vw, 65px);
+
+    color: #123d30;
+
+    margin-bottom: 20px;
+
+}
+
+.hero-text h1 span {
+
+    color: #78a76b;
+
+}
+
+.hero-text p {
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+
+}
+
+.hero-image {
+
+    flex: 1;
+
+    min-width: 280px;
+
+}
+
+.hero-image img {
+
+    width: 100%;
+
+    border-radius: 25px;
+
+    box-shadow: 0 12px 35px #123d3020;
+
+}
+
+.btn {
+
+    display: inline-block;
+
+    padding: 14px 25px;
+
+    background: #123d30;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    transition: 0.3s;
+
+}
+
+.btn:hover {
+
+    background: #78a76b;
+
+    transform: translateY(-2px);
+
+}
+
+section {
+
+    padding: 75px 8%;
+
+}
+
+.section-title {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+.section-title h2 {
+
+    font-size: 34px;
+
+    color: #123d30;
+
+    margin-bottom: 12px;
+
+}
+
+.section-title p {
+
+    color: #718077;
+
+}
+
+.about {
+
+    text-align: center;
+
+    max-width: 900px;
+
+    margin: auto;
+
+    line-height: 1.9;
+
+    font-size: 17px;
+
+}
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 22px;
+
+}
+
+.card {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px #00000008;
+
+    transition: 0.3s;
+
+    border: 1px solid #e6eee5;
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.card .emoji {
+
+    font-size: 40px;
+
+    margin-bottom: 18px;
+
+}
+
+.card h3 {
+
+    color: #123d30;
+
+    margin-bottom: 12px;
+
+}
+
+.card p {
+
+    line-height: 1.7;
+
+    color: #637268;
+
+}
+
+.market {
+
+    background: #e8efe6;
+
+}
+
+.philosophy {
+
+    background: #123d30;
+
+    color: white;
+
+}
+
+.philosophy .section-title h2 {
+
+    color: white;
+
+}
+
+.philosophy .section-title p {
+
+    color: #c5d9c6;
+
+}
+
+.philosophy .card {
+
+    background: #1c5040;
+
+    border: 1px solid #376650;
+
+    color: white;
+
+}
+
+.philosophy .card h3 {
+
+    color: #c5e4b9;
+
+}
+
+.philosophy .card p {
+
+    color: #edf4ec;
+
+}
+
+.qr-section {
+
+    text-align: center;
+
+    background: #e8efe6;
+
+}
+
+.qr-box {
+
+    background: white;
+
+    max-width: 500px;
+
+    margin: auto;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px #00000010;
+
+}
+
+.qr-box h3 {
+
+    color: #123d30;
+
+    margin-bottom: 15px;
+
+}
+
+.qr-box p {
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+
+}
+
+#qrcode {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 25px auto;
+
+}
+
+#qrcode img {
+
+    margin: auto;
+
+}
+
+.notice {
+
+    color: #849087;
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+}
+
+footer {
+
+    background: #0c2d23;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    line-height: 1.8;
+
+}
+
+footer span {
+
+    color: #b8d7a7;
+
+}
+
+@media(max-width: 700px) {
+
+    header {
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+    nav {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .hero {
+
+        text-align: center;
+
+    }
+
+    section {
+
+        padding: 55px 6%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">📦 ABASTO <span>SEGURO</span></div>
+
+    <nav>
+
+        <a href="#inicio">Inicio</a>
+
+        <a href="#nosotros">Nosotros</a>
+
+        <a href="#servicios">Servicios</a>
+
+        <a href="#valores">Valores</a>
+
+        <a href="#qr">Código QR</a>
+
+    </nav>
+
+</header>
+
+<!-- INICIO -->
+
+<div class="hero" id="inicio">
+
+    <div class="hero-text">
+
+        <h1>Abasto Seguro <span>Acapulco</span></h1>
+
+        <p>
+
+        Movemos productos, reactivamos negocios.
+
+        Soluciones logísticas para impulsar el comercio
+
+        local de Acapulco.
+
+        </p>
+
+        <a href="#servicios" class="btn">Conoce nuestros servicios →</a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80"
+
+        alt="Almacén y logística">
+
+    </div>
+
+</div>
+
+<!-- NOSOTROS -->
+
+<section id="nosotros">
+
+    <div class="section-title">
+
+        <h2>¿Quiénes somos?</h2>
+
+        <p>Una solución para el abastecimiento de los comercios.</p>
+
+    </div>
+
+    <div class="about">
+
+        <p>
+
+        <strong>Abasto Seguro Acapulco</strong> es una empresa
+
+        propuesta de logística integral dedicada al almacenamiento
+
+        temporal, distribución de mercancías, transporte de suministros
+
+        y entregas programadas para pequeños negocios, restaurantes
+
+        y comercios locales de Acapulco, Guerrero.
+
+        </p>
+
+        <br>
+
+        <p>
+
+        Nace con el propósito de facilitar el abastecimiento de los
+
+        negocios locales, contribuir a su recuperación económica
+
+        y ayudarlos a mantener sus actividades, especialmente
+
+        ante las dificultades ocasionadas por fenómenos naturales.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- SERVICIOS -->
+
+<section id="servicios" class="market">
+
+    <div class="section-title">
+
+        <h2>Nuestros servicios</h2>
+
+        <p>Soluciones que conectan proveedores con negocios.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="emoji">🏬</div>
+
+            <h3>Almacenamiento</h3>
+
+            <p>
+
+            Espacios destinados al resguardo temporal
+
+            y organización de mercancías.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🚚</div>
+
+            <h3>Distribución</h3>
+
+            <p>
+
+            Coordinación y traslado de mercancías
+
+            hacia distintos establecimientos.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🛵</div>
+
+            <h3>Última milla</h3>
+
+            <p>
+
+            Entregas locales mediante vehículos
+
+            de reparto y motonetas.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">📋</div>
+
+            <h3>Control de inventarios</h3>
+
+            <p>
+
+            Organización, recepción y control
+
+            de los productos almacenados.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🤝</div>
+
+            <h3>Atención al cliente</h3>
+
+            <p>
+
+            Atención cercana, comunicación y
+
+            coordinación de pedidos y entregas.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MERCADO -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>¿A quiénes apoyamos?</h2>
+
+        <p>El comercio local es el motor de nuestra comunidad.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="emoji">🏪</div>
+
+            <h3>Tiendas de abarrotes</h3>
+
+            <p>Abastecimiento de productos para mantener sus ventas.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🍽️</div>
+
+            <h3>Restaurantes</h3>
+
+            <p>Distribución de mercancías para sus operaciones diarias.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🥬</div>
+
+            <h3>Mercados locales</h3>
+
+            <p>Apoyo en la recepción y distribución de productos.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🏨</div>
+
+            <h3>Hoteles y negocios</h3>
+
+            <p>Soluciones de abastecimiento adaptadas a sus necesidades.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MISION Y VISION -->
+
+<section id="valores" class="philosophy">
+
+    <div class="section-title">
+
+        <h2>Nuestra filosofía</h2>
+
+        <p>Lo que nos impulsa a trabajar cada día.</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="emoji">🎯</div>
+
+            <h3>Misión</h3>
+
+            <p>
+
+            Brindar soluciones de almacenamiento, distribución y
+
+            transporte de mercancías confiables y accesibles para
+
+            los comercios de Acapulco, facilitando su abastecimiento
+
+            y ayudándolos a mantener sus operaciones activas.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🌟</div>
+
+            <h3>Visión</h3>
+
+            <p>
+
+            Ser la empresa de logística y distribución más confiable
+
+            de la región de Acapulco, reconocida por nuestro
+
+            compromiso con el desarrollo económico local.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <div class="section-title">
+
+        <h2>Nuestros valores</h2>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="emoji">🔐</div>
+
+            <h3>Confianza</h3>
+
+            <p>Actuamos con integridad y honestidad en cada entrega.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">💚</div>
+
+            <h3>Compromiso</h3>
+
+            <p>Trabajamos por el bienestar de los negocios de nuestra comunidad.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">📌</div>
+
+            <h3>Responsabilidad</h3>
+
+            <p>Cuidamos cada producto y cumplimos nuestros compromisos.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">🤲</div>
+
+            <h3>Solidaridad</h3>
+
+            <p>Apoyamos a los comercios locales en situaciones difíciles.</p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="emoji">⭐</div>
+
+            <h3>Excelencia</h3>
+
+            <p>Buscamos ofrecer un servicio confiable y de calidad.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QR -->
+
+<section id="qr" class="qr-section">
+
+    <div class="section-title">
+
+        <h2>Conoce nuestra empresa</h2>
+
+        <p>Escanea nuestro código QR y descubre Abasto Seguro Acapulco.</p>
+
+    </div>
+
+    <div class="qr-box">
+
+        <h3>📱 Abasto Seguro Acapulco</h3>
+
+        <p>
+
+        Accede a nuestra página digital y conoce
+
+        nuestras soluciones logísticas.
+
+        </p>
+
+        <div id="qrcode"></div>
+
+        <p class="notice">
+
+        Este QR se genera con la dirección de esta página.
+
+        Para que otras personas puedan abrirlo, primero debes
+
+        publicar la página en internet.
+
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>📦 ABASTO SEGURO <span>ACAPULCO</span></h3>
+
+    <p>“Movemos productos, reactivamos negocios”.</p>
+
+    <p>Acapulco de Juárez, Guerrero, México.</p>
+
+    <p>Proyecto académico de logística y estructura organizacional.</p>
+
+</footer>
+
+<script>
+
+const direccion = window.location.href;
+
+new QRCode(document.getElementById("qrcode"), {
+
+    text: direccion,
+
+    width: 200,
+
+    height: 200,
+
+    colorDark: "#123d30",
+
+    colorLight: "#ffffff",
+
+    correctLevel: QRCode.CorrectLevel.H
+
+});
+
+</script>
+
+</body>
+
+</html>
